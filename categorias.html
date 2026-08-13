@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CineVibe — Categorias</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --noite:#000000;
+    --painel:#141414;
+    --painel2:#1f1010;
+    --violeta:#E50914;
+    --ciano:#E50914;
+    --ambar:#F2A93B;
+    --areia:#F5F5F1;
+    --muted:#9b9b9b;
+  }
+  *{box-sizing:border-box;}
+  body{background:var(--noite); color:var(--areia); font-family:'Inter',sans-serif; -webkit-font-smoothing:antialiased;}
+  h1,h2,h3,.display-font{font-family:'Bebas Neue',sans-serif; letter-spacing:0.02em;}
+  .mono{font-family:'Space Mono',monospace;}
+  a{text-decoration:none;color:inherit;}
+
+  .reel-divider{position:relative; height:34px; background:var(--painel); overflow:hidden;}
+  .reel-divider::before{content:""; position:absolute; left:0; right:0; top:0; height:34px;
+    background-image:radial-gradient(circle at center, var(--noite) 6px, transparent 6.6px);
+    background-size:30px 34px; background-repeat:repeat-x;}
+
+  .navbar{background:var(--noite); border-bottom:1px solid rgba(242,238,228,0.08); padding:14px 0;}
+  .brand{display:flex; align-items:center; gap:10px;}
+  .brand-mark{width:38px;height:38px;border-radius:9px;background:linear-gradient(135deg,var(--violeta),var(--ciano));display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(139,92,246,0.35);}
+  .brand-name{font-family:'Bebas Neue',sans-serif; font-size:1.5rem;}
+  .navbar-nav .nav-link{color:var(--muted); font-weight:600; padding:8px 16px !important; border-radius:999px; margin:0 2px;}
+  .navbar-nav .nav-link.active, .navbar-nav .nav-link:hover{color:var(--areia); background:var(--painel);}
+  .navbar-toggler{border-color:rgba(242,238,228,0.3);}
+
+  .banner{
+    padding:64px 0 44px; position:relative; overflow:hidden;
+    background:radial-gradient(ellipse at 85% 10%, rgba(242,169,59,0.25), transparent 55%), var(--painel);
+    border-bottom:1px solid rgba(242,238,228,0.08);
+  }
+  .eyebrow{font-family:'Space Mono',monospace; font-size:0.78rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--ambar); margin-bottom:14px; display:inline-block;}
+  .banner h1{font-size:clamp(2.4rem,4.6vw,3.6rem);}
+  .banner p.lead-text{color:var(--muted); font-size:1.06rem; max-width:60ch; line-height:1.7; margin-top:16px;}
+
+  section{padding:52px 0;}
+  .kicker{font-family:'Space Mono',monospace; color:var(--ambar); font-size:0.78rem; letter-spacing:0.12em; text-transform:uppercase;}
+
+  .cat-card{background:var(--painel); border-radius:20px; border:1px solid rgba(242,238,228,0.08); padding:26px; height:100%;}
+  .cat-icon{width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center; margin-bottom:16px; box-shadow:0 10px 22px rgba(0,0,0,0.35);}
+  .cat-card h3{font-size:1.35rem; margin-bottom:8px;}
+  .cat-card p.desc{font-size:0.9rem; color:var(--muted); line-height:1.65; margin-bottom:16px;}
+  .ex-label{font-family:'Space Mono',monospace; font-size:0.68rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted); margin-bottom:8px; display:block;}
+  .ex-row{display:flex; gap:8px; flex-wrap:wrap;}
+  .ex-chip{font-size:0.78rem; background:var(--painel2); padding:6px 12px; border-radius:999px; color:var(--areia);}
+
+  .nav-band{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; padding:16px 0 10px;}
+  .btn-vibe{background:linear-gradient(135deg,var(--ambar),#b3781f); border:none; color:#0C0F1D; font-weight:700; padding:13px 26px; border-radius:10px;}
+  .btn-outline-vibe{border:1.5px solid rgba(242,238,228,0.28); color:var(--areia); padding:12px 24px; border-radius:10px; font-weight:600;}
+  .btn-outline-vibe:hover{border-color:var(--ambar); color:var(--ambar);}
+
+  footer{background:var(--painel); border-top:1px solid rgba(242,238,228,0.08); padding:44px 0 26px;}
+  footer h5{font-family:'Bebas Neue',sans-serif; letter-spacing:0.03em; margin-bottom:14px;}
+  footer a.f-link{display:block; color:var(--muted); font-size:0.92rem; margin-bottom:8px;}
+  footer a.f-link:hover{color:var(--ciano);}
+  footer p.small-text{color:var(--muted); font-size:0.85rem;}
+  .fine{color:var(--muted); font-size:0.8rem; font-family:'Space Mono',monospace;}
+
+  /* ===== espaço reservado para foto nos cards ===== */
+  .photo-slot{
+    position:absolute; inset:0; z-index:1;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;
+    background:rgba(0,0,0,0.35);
+    border:1.5px dashed rgba(245,245,241,0.3);
+    border-radius:14px;
+    color:rgba(245,245,241,0.6);
+    font-family:'Space Mono',monospace; font-size:0.62rem; letter-spacing:0.04em; text-align:center; padding:10px;
+  }
+  .photo-slot svg{opacity:0.85;}
+  .poster{position:relative;}
+  .p-icon{z-index:2;}
+  .p-label{z-index:2;}
+
+  /* ===== espaço reservado para banner promocional ===== */
+  .banner-slot{
+    width:100%; border-radius:18px; aspect-ratio:21/7; min-height:160px;
+    border:2px dashed rgba(229,9,20,0.45);
+    background:linear-gradient(135deg, rgba(229,9,20,0.10), rgba(0,0,0,0.55));
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px;
+    color:var(--muted); text-align:center; padding:24px;
+  }
+  .banner-slot .bs-title{font-family:'Bebas Neue',sans-serif; font-size:1.3rem; color:var(--areia); letter-spacing:0.02em;}
+  .banner-slot .bs-sub{font-family:'Space Mono',monospace; font-size:0.72rem; letter-spacing:0.06em; text-transform:uppercase;}
+  .banner-img{width:100%; border-radius:18px; display:block; box-shadow:0 20px 44px rgba(0,0,0,0.55); border:1px solid rgba(229,9,20,0.35);}
+
+  .cat-photo{
+    width:100%; aspect-ratio:16/9; border-radius:12px; margin-bottom:14px;
+    border:1.5px dashed rgba(245,245,241,0.25); background:rgba(0,0,0,0.25);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+    color:rgba(245,245,241,0.55); font-family:'Space Mono',monospace; font-size:0.6rem; letter-spacing:0.04em; text-align:center;
+  }
+</style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container">
+    <a class="navbar-brand brand" href="index.html">
+      <span class="brand-mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M8 5v14l11-7-11-7z" fill="#0C0F1D"/></svg></span>
+      <span class="brand-name">CineVibe</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse justify-content-end" id="nav">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="filmes.html">Filmes</a></li>
+        <li class="nav-item"><a class="nav-link" href="series.html">Séries</a></li>
+        <li class="nav-item"><a class="nav-link active" href="categorias.html">Categorias</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<header class="banner">
+  <div class="container">
+    <span class="eyebrow">// página de categorias</span>
+    <h1>Escolha pelo clima da noite</h1>
+    <p class="lead-text">Nem sempre dá pra decidir por título. Aqui, cada gênero vem com uma explicação rápida sobre o que esperar e exemplos de filmes e séries recomendados no CineVibe.</p>
+  </div>
+</header>
+
+<div class="reel-divider"></div>
+<section style="padding:28px 0 0;"></section>
+  <div class="container">
+    <a href="#" aria-label="Cinema Day — 23 de outubro">
+      <img class="banner-img" src="img/diversas categotias.png" alt="Banner Cinema Day — 23 de outubro, garanta sua vaga na experiência mais inesquecível da sua vida">
+    </a>
+  </div>
+</section>
+
+
+<section>
+  <div class="container">
+    <div class="row g-4">
+
+      <div class="col-md-6 col-lg-3">
+        <div class="cat-card">
+         
+          <div class="cat-icon" style="background:linear-gradient(160deg,#E05C5C,#7A1F1F);">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M13 2L3 14h7l-1 8 11-14h-7l1-6z" fill="#fff"/></svg>
+          </div>
+          <h3>Ação</h3>
+          <p class="desc">Perseguições, lutas coreografadas e adrenalina do início ao fim. Ideal para quem quer se distrair sem pensar demais na trama.</p>
+          <span class="ex-label">Exemplos no CineVibe</span>
+          <div class="ex-row"><span class="ex-chip">Vingadores: Ultimato</span><span class="ex-chip">The Mandalorian</span></div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="cat-card">
+          
+          <div class="cat-icon" style="background:linear-gradient(160deg,#F2A93B,#8A5A0F);">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#fff" stroke-width="1.6"/><path d="M9 10c.5-2 5.5-2 6 0M9 15s1.5 2 3 2 3-2 3-2" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Comédia</h3>
+          <p class="desc">Diálogos afiados e situações do cotidiano exageradas para arrancar risadas. Boa companhia para dias mais pesados.</p>
+          <span class="ex-label">Exemplos no CineVibe</span>
+          <div class="ex-row"><span class="ex-chip">Friends</span></div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="cat-card">
+          <
+          <div class="cat-icon" style="background:linear-gradient(160deg,#2FD4C8,#0F6E66);">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M4 20l6-14 4 8 3-5 3 11H4z" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>Aventura</h3>
+          <p class="desc">Jornadas, mundos para explorar e personagens em busca de algo maior. Para quem gosta de se sentir parte da viagem.</p>
+          <span class="ex-label">Exemplos no CineVibe</span>
+          <div class="ex-row"><span class="ex-chip">The Mandalorian</span><span class="ex-chip">Duna</span></div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="cat-card">
+         
+          <div class="cat-icon" style="background:linear-gradient(160deg,#8B5CF6,#3B1F6E);">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="#fff" stroke-width="1.6"/><ellipse cx="12" cy="12" rx="9" ry="3.5" stroke="#fff" stroke-width="1.6"/></svg>
+          </div>
+          <h3>Ficção científica</h3>
+          <p class="desc">Tecnologia, universos alternativos e grandes perguntas sobre o futuro. Costuma pedir mais atenção, mas recompensa em imersão.</p>
+          <span class="ex-label">Exemplos no CineVibe</span>
+          <div class="ex-row"><span class="ex-chip">Duna</span><span class="ex-chip">Stranger Things</span></div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="cat-card">
+
+          <div class="cat-icon" style="background:linear-gradient(160deg,#5C6BC0,#26306E);">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M7 3v18M17 3v18M7 8h10M7 16h10" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Drama</h3>
+          <p class="desc">Histórias centradas em personagens e conflitos humanos, sem grandes efeitos especiais. Pede um momento mais tranquilo para assistir.</p>
+          <span class="ex-label">Exemplos no CineVibe</span>
+          <div class="ex-row"><span class="ex-chip">Coringa</span><span class="ex-chip">The Crown</span></div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="cat-card">
+         
+          <div class="cat-icon" style="background:linear-gradient(160deg,#4FC3D9,#0F6E66);">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><circle cx="9" cy="9" r="3" stroke="#fff" stroke-width="1.6"/><path d="M4 20c0-3 2.5-5 5-5s5 2 5 5" stroke="#fff" stroke-width="1.6"/><circle cx="18" cy="7" r="2" stroke="#fff" stroke-width="1.6"/></svg>
+          </div>
+          <h3>Animação</h3>
+          <p class="desc">Histórias contadas através de desenho ou computação gráfica, para todas as idades — muitas vezes com camadas que só adultos percebem.</p>
+          <span class="ex-label">Exemplos no CineVibe</span>
+          <div class="ex-row"><span class="ex-chip">Toy Story</span></div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="cat-card">
+         
+          <div class="cat-icon" style="background:linear-gradient(160deg,#3A3A3A,#111111);">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-4z" stroke="#fff" stroke-width="1.6"/></svg>
+          </div>
+          <h3>Suspense</h3>
+          <p class="desc">Tensão crescente, reviravoltas e a sensação de que algo está prestes a acontecer. Recomendado para quem gosta de tentar adivinhar o final.</p>
+          <span class="ex-label">Exemplos no CineVibe</span>
+          <div class="ex-row"><span class="ex-chip">Parasita</span><span class="ex-chip">Round 6</span></div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="cat-card">
+
+          <div class="cat-icon" style="background:linear-gradient(160deg,#B478E0,#5C2A8A);">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 2l2 5 5 .8-3.6 3.5.9 5.2L12 14l-4.3 2.5.9-5.2L5 7.8 10 7l2-5z" fill="#fff"/></svg>
+          </div>
+          <h3>Fantasia</h3>
+          <p class="desc">Mundos regidos por magia, criaturas e regras próprias. Uma fuga completa da realidade, ideal para quem busca escapismo puro.</p>
+          <span class="ex-label">Exemplos no CineVibe</span>
+          <div class="ex-row"><span class="ex-chip">Em breve no CineVibe</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="pt-0">
+  <div class="container">
+    <div class="nav-band">
+      <a href="series.html" class="btn-outline-vibe btn">← Ver recomendações de séries</a>
+      <a href="index.html" class="btn-vibe btn">Voltar para a Home →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="brand mb-3">
+          <span class="brand-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M8 5v14l11-7-11-7z" fill="#0C0F1D"/></svg></span>
+          <span class="brand-name">CineVibe</span>
+        </div>
+        <p class="small-text">Recomendações de filmes e séries com curadoria humana, sem spoilers e com contexto de verdade sobre cada indicação.</p>
+      </div>
+      <div class="col-6 col-md-2">
+        <h5>Navegar</h5>
+        <a class="f-link" href="index.html">Home</a>
+        <a class="f-link" href="filmes.html">Filmes</a>
+        <a class="f-link" href="series.html">Séries</a>
+        <a class="f-link" href="categorias.html">Categorias</a>
+      </div>
+      <div class="col-6 col-md-3">
+        <h5>Categorias</h5>
+        <a class="f-link" href="categorias.html">Ação &amp; Aventura</a>
+        <a class="f-link" href="categorias.html">Drama &amp; Suspense</a>
+        <a class="f-link" href="categorias.html">Animação &amp; Fantasia</a>
+      </div>
+      <div class="col-md-3">
+        <h5>Contato</h5>
+        <p class="small-text mb-1">contato@cinevibe.com.br</p>
+        <p class="small-text">Atualizações toda sexta-feira.</p>
+      </div>
+    </div>
+    <hr style="border-color:rgba(242,238,228,0.08); margin:30px 0 18px;">
+    <p class="fine mb-0">© 2026 CineVibe — projeto acadêmico de recomendações de filmes e séries.</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

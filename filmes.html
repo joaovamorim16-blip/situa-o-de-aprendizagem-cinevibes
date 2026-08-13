@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CineVibe — Filmes</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --noite:#000000;
+    --painel:#141414;
+    --painel2:#1f1010;
+    --violeta:#E50914;
+    --ciano:#E50914;
+    --ambar:#F2A93B;
+    --areia:#F5F5F1;
+    --muted:#9b9b9b;
+  }
+  *{box-sizing:border-box;}
+  body{background:var(--noite); color:var(--areia); font-family:'Inter',sans-serif; -webkit-font-smoothing:antialiased;}
+  h1,h2,h3,.display-font{font-family:'Bebas Neue',sans-serif; letter-spacing:0.02em;}
+  .mono{font-family:'Space Mono',monospace;}
+  a{text-decoration:none;color:inherit;}
+
+  .reel-divider{position:relative; height:34px; background:var(--painel); overflow:hidden;}
+  .reel-divider::before{content:""; position:absolute; left:0; right:0; top:0; height:34px;
+    background-image:radial-gradient(circle at center, var(--noite) 6px, transparent 6.6px);
+    background-size:30px 34px; background-repeat:repeat-x;}
+
+  .navbar{background:var(--noite); border-bottom:1px solid rgba(242,238,228,0.08); padding:14px 0;}
+  .brand{display:flex; align-items:center; gap:10px;}
+  .brand-mark{width:38px;height:38px;border-radius:9px;background:linear-gradient(135deg,var(--violeta),var(--ciano));display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(139,92,246,0.35);}
+  .brand-name{font-family:'Bebas Neue',sans-serif; font-size:1.5rem;}
+  .navbar-nav .nav-link{color:var(--muted); font-weight:600; padding:8px 16px !important; border-radius:999px; margin:0 2px;}
+  .navbar-nav .nav-link.active, .navbar-nav .nav-link:hover{color:var(--areia); background:var(--painel);}
+  .navbar-toggler{border-color:rgba(242,238,228,0.3);}
+
+  .banner{
+    padding:64px 0 44px; position:relative; overflow:hidden;
+    background:radial-gradient(ellipse at 85% 10%, rgba(139,92,246,0.3), transparent 55%), var(--painel);
+    border-bottom:1px solid rgba(242,238,228,0.08);
+  }
+  .eyebrow{font-family:'Space Mono',monospace; font-size:0.78rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--violeta); margin-bottom:14px; display:inline-block;}
+  .banner h1{font-size:clamp(2.4rem,4.6vw,3.6rem);}
+  .banner p.lead-text{color:var(--muted); font-size:1.06rem; max-width:60ch; line-height:1.7; margin-top:16px;}
+
+  section{padding:52px 0;}
+  .kicker{font-family:'Space Mono',monospace; color:var(--violeta); font-size:0.78rem; letter-spacing:0.12em; text-transform:uppercase;}
+  .sec-title{font-size:clamp(1.7rem,3vw,2.2rem); margin:8px 0 14px;}
+
+  .poster{aspect-ratio:2/3; border-radius:14px; position:relative; overflow:hidden; display:flex; align-items:flex-end; box-shadow:0 14px 30px rgba(0,0,0,.45);}
+  .p-icon{position:absolute; top:12px; right:12px; width:28px; height:28px;}
+  .p-label{position:relative;z-index:2;width:100%;padding:14px 12px 12px;background:linear-gradient(0deg,rgba(0,0,0,.85),transparent 80%);}
+  .p-label .t{font-family:'Bebas Neue',sans-serif; font-size:1.1rem; color:#fff;}
+
+  .movie-card{background:var(--painel); border-radius:20px; border:1px solid rgba(242,238,228,0.08); padding:22px; height:100%; display:flex; flex-direction:column;}
+  .chip-row{display:flex; gap:8px; flex-wrap:wrap; margin:12px 0 14px;}
+  .chip{font-family:'Space Mono',monospace; font-size:0.7rem; padding:5px 11px; border-radius:999px; background:var(--painel2); color:var(--areia);}
+  .chip.idade{background:rgba(242,169,59,0.15); color:var(--ambar);}
+  .movie-card h3{font-size:1.3rem; margin-bottom:4px;}
+  .field-label{font-family:'Space Mono',monospace; font-size:0.68rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted); margin-bottom:4px; display:block;}
+  .movie-card p.txt{font-size:0.9rem; color:var(--areia); opacity:.88; line-height:1.6; margin-bottom:14px;}
+  .movie-card .motivo{background:rgba(139,92,246,0.1); border-left:3px solid var(--violeta); padding:10px 14px; border-radius:0 10px 10px 0; font-size:0.87rem; line-height:1.55; color:var(--areia); opacity:.92; margin-top:auto;}
+
+  .destaques-band{background:var(--painel2); border-radius:20px; padding:36px; border:1px solid rgba(242,238,228,0.08);}
+  .dest-item{display:flex; gap:14px; align-items:flex-start;}
+  .dest-ic{width:44px;height:44px;border-radius:12px;background:var(--painel);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .dest-item h5{font-size:1rem; margin-bottom:4px;}
+  .dest-item p{font-size:0.85rem; color:var(--muted); margin:0; line-height:1.5;}
+
+  .nav-band{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; padding:36px 0 10px;}
+  .btn-vibe{background:linear-gradient(135deg,var(--violeta),#8a060d); border:none; color:#fff; font-weight:700; padding:13px 26px; border-radius:10px;}
+  .btn-outline-vibe{border:1.5px solid rgba(242,238,228,0.28); color:var(--areia); padding:12px 24px; border-radius:10px; font-weight:600;}
+  .btn-outline-vibe:hover{border-color:var(--ciano); color:var(--ciano);}
+
+  footer{background:var(--painel); border-top:1px solid rgba(242,238,228,0.08); padding:44px 0 26px;}
+  footer h5{font-family:'Bebas Neue',sans-serif; letter-spacing:0.03em; margin-bottom:14px;}
+  footer a.f-link{display:block; color:var(--muted); font-size:0.92rem; margin-bottom:8px;}
+  footer a.f-link:hover{color:var(--ciano);}
+  footer p.small-text{color:var(--muted); font-size:0.85rem;}
+  .fine{color:var(--muted); font-size:0.8rem; font-family:'Space Mono',monospace;}
+
+  /* ===== espaço reservado para foto nos cards ===== */
+  .photo-slot{
+    position:absolute; inset:0; z-index:1;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;
+    background:rgba(0,0,0,0.35);
+    border:1.5px dashed rgba(245,245,241,0.3);
+    border-radius:14px;
+    color:rgba(245,245,241,0.6);
+    font-family:'Space Mono',monospace; font-size:0.62rem; letter-spacing:0.04em; text-align:center; padding:10px;
+  }
+  .photo-slot svg{opacity:0.85;}
+  .poster{position:relative;}
+  .p-icon{z-index:2;}
+  .p-label{z-index:2;}
+
+  /* ===== espaço reservado para banner promocional ===== */
+  .banner-slot{
+    width:100%; border-radius:18px; aspect-ratio:21/7; min-height:160px;
+    border:2px dashed rgba(229,9,20,0.45);
+    background:linear-gradient(135deg, rgba(229,9,20,0.10), rgba(0,0,0,0.55));
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px;
+    color:var(--muted); text-align:center; padding:24px;
+  }
+  .banner-slot .bs-title{font-family:'Bebas Neue',sans-serif; font-size:1.3rem; color:var(--areia); letter-spacing:0.02em;}
+  .banner-slot .bs-sub{font-family:'Space Mono',monospace; font-size:0.72rem; letter-spacing:0.06em; text-transform:uppercase;}
+  .banner-img{width:100%; border-radius:18px; display:block; box-shadow:0 20px 44px rgba(0,0,0,0.55); border:1px solid rgba(229,9,20,0.35);}
+</style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container">
+    <a class="navbar-brand brand" href="index.html">
+      <span class="brand-mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M8 5v14l11-7-11-7z" fill="#0C0F1D"/></svg></span>
+      <span class="brand-name">CineVibe</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse justify-content-end" id="nav">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link active" href="filmes.html">Filmes</a></li>
+        <li class="nav-item"><a class="nav-link" href="series.html">Séries</a></li>
+        <li class="nav-item"><a class="nav-link" href="categorias.html">Categorias</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<header class="banner">
+  <div class="container">
+    <span class="eyebrow">// página de filmes</span>
+    <h1>Filmes para toda ocasião</h1>
+    <p class="lead-text">Seis indicações escolhidas a dedo, de blockbusters de ação a dramas premiados — cada uma com sinopse, gênero, faixa etária indicativa e o motivo real da recomendação.</p>
+  </div>
+</header>
+
+<div class="reel-divider"></div>
+
+<section style="padding:28px 0 0;"></section>
+  <div class="container">
+    <a href="#" aria-label="Cinema Day — 23 de outubro">
+      <img class="banner-img" src="img/Dune Parte II.png" alt="Banner Cinema Day — 23 de outubro, garanta sua vaga na experiência mais inesquecível da sua vida">
+    </a>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="row g-4">
+
+      <div class="col-md-6 col-lg-4">
+        <div class="poster mb-3" style="background:linear-gradient(160deg,#5B3AA8,#241249);"><div class="photo-slot"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.3" stroke="currentColor" stroke-width="1.5"/></svg><img src="https://i.pinimg.com/736x/2a/b5/14/2ab51409bf2df8b4b42078cb31ff9e1f.jpg"></div>
+          <svg class="p-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#fff" stroke-width="1.5"/><path d="M10 8l6 4-6 4V8z" fill="#fff"/></svg>
+          <div class="p-label"><div class="t">Duna</div></div>
+        </div>
+        <div class="movie-card">
+          <h3>Duna</h3>
+          <div class="chip-row"><span class="chip">Ficção científica</span><span class="chip idade">12 anos</span></div>
+          <span class="field-label">Sinopse</span>
+          <p class="txt">O jovem Paul Atreides se muda com sua família para o planeta desértico Arrakis, disputado por sua riqueza em uma especiaria rara, e se vê no centro de uma profecia que pode mudar o destino do universo.</p>
+          <div class="motivo"><strong>Por que assistir:</strong> fotografia grandiosa e trilha sonora imersiva tornam a experiência ideal para quem gosta de épicos de mundo construído com cuidado.</div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="poster mb-3" style="background:linear-gradient(160deg,#B8542F,#3A1707);"><div class="photo-slot"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.3" stroke="currentColor" stroke-width="1.5"/></svg><img src="https://i.pinimg.com/1200x/99/7a/ff/997aff6f60041e2d8dd3c367d6bcb61c.jpg"></div>
+          <svg class="p-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#fff" stroke-width="1.5"/><path d="M10 8l6 4-6 4V8z" fill="#fff"/></svg>
+          <div class="p-label"><div class="t">Coringa</div></div>
+        </div>
+        <div class="movie-card">
+          <h3>Coringa</h3>
+          <div class="chip-row"><span class="chip">Drama</span><span class="chip idade">16 anos</span></div>
+          <span class="field-label">Sinopse</span>
+          <p class="txt">Arthur Fleck é um comediante fracassado que vive em uma Gotham City decadente. Isolado e ignorado pela sociedade, ele começa uma espiral que o transforma em um símbolo de caos.</p>
+          <div class="motivo"><strong>Por que assistir:</strong> atuação premiada e um retrato incômodo sobre solidão urbana — recomendado para quem busca cinema mais denso e reflexivo.</div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="poster mb-3" style="background:linear-gradient(160deg,#8B5CF6,#2A164F);"><div class="photo-slot"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.3" stroke="currentColor" stroke-width="1.5"/></svg><img src="https://i.pinimg.com/736x/a3/fe/19/a3fe1953058d51294b8c061a9f76ead7.jpg"></div>
+          <svg class="p-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#fff" stroke-width="1.5"/><path d="M10 8l6 4-6 4V8z" fill="#fff"/></svg>
+          <div class="p-label"><div class="t">La La Land</div></div>
+        </div>
+        <div class="movie-card">
+          <h3>La La Land</h3>
+          <div class="chip-row"><span class="chip">Musical / Romance</span><span class="chip idade">Livre</span></div>
+          <span class="field-label">Sinopse</span>
+          <p class="txt">Uma atriz aspirante e um pianista de jazz se apaixonam em Los Angeles enquanto tentam equilibrar seus sonhos artísticos com a realidade do relacionamento.</p>
+          <div class="motivo"><strong>Por que assistir:</strong> trilha sonora contagiante e números musicais coloridos fazem dele a escolha perfeita para uma noite mais leve.</div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="poster mb-3" style="background:linear-gradient(160deg,#E05C5C,#5A1F1F);"><div class="photo-slot"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.3" stroke="currentColor" stroke-width="1.5"/></svg><img src="https://i.pinimg.com/736x/cd/b3/b6/cdb3b63eb3ac1cf8faab32770c6dc3b5.jpg"></div>
+          <svg class="p-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#fff" stroke-width="1.5"/><path d="M10 8l6 4-6 4V8z" fill="#fff"/></svg>
+          <div class="p-label"><div class="t">Vingadores: Ultimato</div></div>
+        </div>
+        <div class="movie-card">
+          <h3>Vingadores: Ultimato</h3>
+          <div class="chip-row"><span class="chip">Ação</span><span class="chip idade">12 anos</span></div>
+          <span class="field-label">Sinopse</span>
+          <p class="txt">Após um evento devastador reduzir metade do universo a pó, os heróis remanescentes se unem para uma última tentativa de reverter os danos e enfrentar seu maior inimigo.</p>
+          <div class="motivo"><strong>Por que assistir:</strong> fecha um arco de mais de dez anos de histórias com cenas de ação recompensadoras — ótimo para assistir em grupo.</div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="poster mb-3" style="background:linear-gradient(160deg,#2FD4C8,#0F6E66);"><div class="photo-slot"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.3" stroke="currentColor" stroke-width="1.5"/></svg><img src="https://i.pinimg.com/736x/a4/89/41/a489412010f9d1a9c0c0103c6f4103ea.jpg"></div>
+          <svg class="p-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#0C0F1D" stroke-width="1.5"/><path d="M10 8l6 4-6 4V8z" fill="#0C0F1D"/></svg>
+          <div class="p-label"><div class="t">Toy Story</div></div>
+        </div>
+        <div class="movie-card">
+          <h3>Toy Story</h3>
+          <div class="chip-row"><span class="chip">Animação</span><span class="chip idade">Livre</span></div>
+          <span class="field-label">Sinopse</span>
+          <p class="txt">Um cowboy de brinquedo vê sua posição como o favorito do quarto ameaçada pela chegada de um novo boneco espacial, e os dois precisam aprender a trabalhar juntos.</p>
+          <div class="motivo"><strong>Por que assistir:</strong> animação pioneira com humor que agrada adultos e crianças — ideal para sessão em família.</div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="poster mb-3" style="background:linear-gradient(160deg,#3A3A3A,#111111);"><div class="photo-slot"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.3" stroke="currentColor" stroke-width="1.5"/></svg><img src="https://i.pinimg.com/1200x/e6/de/03/e6de035cd3307b513e9bfe88a1457826.jpg"></div>
+          <svg class="p-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#fff" stroke-width="1.5"/><path d="M10 8l6 4-6 4V8z" fill="#fff"/></svg>
+          <div class="p-label"><div class="t">Parasita</div></div>
+        </div>
+        <div class="movie-card">
+          <h3>Parasita</h3>
+          <div class="chip-row"><span class="chip">Suspense / Drama</span><span class="chip idade">16 anos</span></div>
+          <span class="field-label">Sinopse</span>
+          <p class="txt">Uma família de baixa renda arquiteta um plano para se infiltrar, um a um, na vida de uma família rica, até que uma descoberta inesperada muda tudo.</p>
+          <div class="motivo"><strong>Por que assistir:</strong> roteiro cheio de reviravoltas e crítica social afiada — para quem gosta de sair da sessão pensando no filme por dias.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="reel-divider"></div>
+
+<section>
+  <div class="container">
+    <span class="kicker">Curadoria CineVibe</span>
+    <h2 class="sec-title">Destaques da seleção</h2>
+    <div class="destaques-band">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="dest-item">
+            <div class="dest-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2l2.9 6 6.6.9-4.8 4.6 1.1 6.5L12 17l-5.8 3 1.1-6.5L2.5 8.9l6.6-.9L12 2z" fill="var(--ambar)"/></svg></div>
+            <div><h5>Melhor avaliado</h5><p>Breaking Bad e Parasita lideram a nota média entre todas as indicações do site.</p></div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="dest-item">
+            <div class="dest-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 21s-8-4.5-8-11a5 5 0 019-3 5 5 0 019 3c0 6.5-8 11-8 11z" fill="var(--violeta)"/></svg></div>
+            <div><h5>Favorito do público</h5><p>La La Land é o título mais salvo pelos visitantes na página de filmes.</p></div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="dest-item">
+            <div class="dest-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 4h16v12H5.5L4 18V4z" stroke="var(--ciano)" stroke-width="1.6"/></svg></div>
+            <div><h5>Indicação para família</h5><p>Toy Story é a escolha mais recomendada para sessões com crianças pequenas.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pt-0">
+  <div class="container">
+    <div class="nav-band">
+      <a href="index.html" class="btn-outline-vibe btn">← Voltar para a Home</a>
+      <a href="series.html" class="btn-vibe btn">Ver recomendações de séries →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="brand mb-3">
+          <span class="brand-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M8 5v14l11-7-11-7z" fill="#0C0F1D"/></svg></span>
+          <span class="brand-name">CineVibe</span>
+        </div>
+        <p class="small-text">Recomendações de filmes e séries com curadoria humana, sem spoilers e com contexto de verdade sobre cada indicação.</p>
+      </div>
+      <div class="col-6 col-md-2">
+        <h5>Navegar</h5>
+        <a class="f-link" href="index.html">Home</a>
+        <a class="f-link" href="filmes.html">Filmes</a>
+        <a class="f-link" href="series.html">Séries</a>
+        <a class="f-link" href="categorias.html">Categorias</a>
+      </div>
+      <div class="col-6 col-md-3">
+        <h5>Categorias</h5>
+        <a class="f-link" href="categorias.html">Ação &amp; Aventura</a>
+        <a class="f-link" href="categorias.html">Drama &amp; Suspense</a>
+        <a class="f-link" href="categorias.html">Animação &amp; Fantasia</a>
+      </div>
+      <div class="col-md-3">
+        <h5>Contato</h5>
+        <p class="small-text mb-1">contato@cinevibe.com.br</p>
+        <p class="small-text">Atualizações toda sexta-feira.</p>
+      </div>
+    </div>
+    <hr style="border-color:rgba(242,238,228,0.08); margin:30px 0 18px;">
+    <p class="fine mb-0">© 2026 CineVibe — projeto acadêmico de recomendações de filmes e séries.</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
